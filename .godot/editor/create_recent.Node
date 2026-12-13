@@ -1,0 +1,15 @@
+Label
+AudioStreamPlayer2D
+StatusIndicator
+Area2D
+CollisionShape2D
+Camera2D
+TextureButton
+Label      - Matches the "text" keyword.
+CenterContainer
+ColorRect
+Timer
+CanvasLayer
+ProgressBar
+AnimatedSprite2D
+Node2D
