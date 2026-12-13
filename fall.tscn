@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://br0kghx3ymijd"]
+
+[ext_resource type="Script" uid="uid://op64560kcr6m" path="res://fall.gd" id="1_yro3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14sjp"]
+size = Vector2(125952, 240)
+
+[node name="Fall" type="Area2D"]
+script = ExtResource("1_yro3j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(22211, -130)
+shape = SubResource("RectangleShape2D_14sjp")

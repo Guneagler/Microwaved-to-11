@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3 uid="uid://cxoqgugvfjt6d"]
+
+[ext_resource type="Script" uid="uid://clg4du7i5wyuy" path="res://level_complete.gd" id="1_8xmsg"]
+[ext_resource type="FontFile" uid="uid://363wnf7kw25t" path="res://A Different View.ttf" id="2_63p37"]
+[ext_resource type="Texture2D" uid="uid://blxguko7p0dd5" path="res://assets/continue.png" id="3_2lq25"]
+[ext_resource type="Texture2D" uid="uid://da1nfukd6i8v5" path="res://assets/continue_pressed.png" id="4_pl60b"]
+[ext_resource type="Texture2D" uid="uid://dfm7unq6csedx" path="res://assets/continue_hover.png" id="5_1ib01"]
+[ext_resource type="AudioStream" uid="uid://bx0dpphupwfts" path="res://click3.ogg" id="6_2lq25"]
+[ext_resource type="AudioStream" uid="uid://bgblk2adp8oek" path="res://click4.ogg" id="7_pl60b"]
+
+[node name="LevelComplete" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8xmsg")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6378432, 0.6378432, 0.63784313, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 178.0
+offset_top = 104.0
+offset_right = -199.0
+offset_bottom = -135.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 652.0
+offset_top = 386.0
+offset_right = 1203.0
+offset_bottom = 508.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_63p37")
+theme_override_font_sizes/font_size = 121
+text = "Level Complete!"
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = 75.0
+offset_right = 63.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_2lq25")
+texture_pressed = ExtResource("4_pl60b")
+texture_hover = ExtResource("5_1ib01")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(971, 552)
+zoom = Vector2(1.015, 1.015)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_2lq25")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_pl60b")

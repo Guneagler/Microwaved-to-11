@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4q3n8aiugg58"]
+
+[ext_resource type="Texture2D" uid="uid://dvghxiidkit5" path="res://assets/enemy_gun.png" id="1_nioa8"]
+
+[node name="gun" type="Node2D"]
+
+[node name="EnemyGun" type="Sprite2D" parent="."]
+position = Vector2(30.000002, -9.536743e-07)
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("1_nioa8")
+
+[node name="bullet_pos" type="Marker2D" parent="."]
+position = Vector2(64, -4)

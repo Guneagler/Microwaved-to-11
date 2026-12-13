@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0jt2ftynwnh8"]
+
+[ext_resource type="Script" uid="uid://d0j0tabpbfrio" path="res://player_stats.gd" id="1_1ket2"]
+[ext_resource type="Texture2D" uid="uid://brak6l6lhn8ed" path="res://assets/health_bar_outline3.png" id="1_5dqri"]
+[ext_resource type="Texture2D" uid="uid://bkeynttt0gstb" path="res://assets/health_bar_outline1.png" id="2_1ket2"]
+[ext_resource type="Texture2D" uid="uid://cytmixo1dbo0a" path="res://assets/health_bar_outline2.png" id="3_ioumh"]
+
+[node name="PlayerStats" type="CanvasLayer"]
+script = ExtResource("1_1ket2")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+offset_left = 22.999998
+offset_top = 13.999999
+offset_right = 279.0
+offset_bottom = 270.0
+scale = Vector2(0.7, 0.7)
+value = 100.0
+texture_under = ExtResource("1_5dqri")
+texture_over = ExtResource("2_1ket2")
+texture_progress = ExtResource("3_ioumh")

@@ -1,0 +1,108 @@
+[gd_scene load_steps=13 format=3 uid="uid://oayfqrnjlkhk"]
+
+[ext_resource type="Script" uid="uid://8dfvcbc63n4a" path="res://enemy_1_trap.gd" id="1_pga88"]
+[ext_resource type="Texture2D" uid="uid://biibmretb8wcb" path="res://assets/enemy_1_run.png" id="2_pflct"]
+[ext_resource type="Texture2D" uid="uid://dix4cj8kaueiw" path="res://assets/enemy_1_idle.png" id="2_ud5iw"]
+[ext_resource type="PackedScene" uid="uid://c4q3n8aiugg58" path="res://enemy_1gun.tscn" id="3_mmjmn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ovk8a"]
+radius = 17.0
+height = 122.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqj32"]
+atlas = ExtResource("2_pflct")
+region = Rect2(0, 0, 1050, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wswjf"]
+atlas = ExtResource("2_pflct")
+region = Rect2(1050, 0, 1050, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa1y5"]
+atlas = ExtResource("2_pflct")
+region = Rect2(2100, 0, 1050, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u0vs"]
+atlas = ExtResource("2_pflct")
+region = Rect2(3150, 0, 1050, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5scw"]
+atlas = ExtResource("2_pflct")
+region = Rect2(4200, 0, 1050, 1500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1piqj"]
+atlas = ExtResource("2_pflct")
+region = Rect2(5250, 0, 1050, 1500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jq6mw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ud5iw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqj32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wswjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa1y5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u0vs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5scw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1piqj")
+}],
+"loop": true,
+"name": &"running",
+"speed": 12.0
+}]
+
+[node name="enemy1" type="CharacterBody2D"]
+light_mask = 4
+visibility_layer = 7
+collision_layer = 2
+collision_mask = 2
+floor_snap_length = 8.0
+script = ExtResource("1_pga88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 3
+visibility_layer = 4
+position = Vector2(0, -9)
+shape = SubResource("CapsuleShape2D_ovk8a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.09, 0.09)
+sprite_frames = SubResource("SpriteFrames_jq6mw")
+animation = &"idle"
+
+[node name="gun" parent="." instance=ExtResource("3_mmjmn")]
+z_index = 1
+position = Vector2(-1, -9)
+
+[node name="gun_pos" type="Marker2D" parent="."]
+position = Vector2(-1, -8)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="enemy1" type="Area2D" parent="."]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy1"]
+light_mask = 2
+visibility_layer = 2
+shape = SubResource("CapsuleShape2D_ovk8a")
+
+[editable path="gun"]

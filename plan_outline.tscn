@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://sjhk5a5f6e3b"]
+
+[ext_resource type="Texture2D" uid="uid://bysmnnd1n6ii0" path="res://assets/plank.png" id="1_gfdjj"]
+
+[node name="Plank" type="Sprite2D"]
+position = Vector2(101, 14)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("1_gfdjj")

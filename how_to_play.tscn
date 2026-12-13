@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0prkalbihhc0"]
+
+[ext_resource type="Script" uid="uid://cyh43uvgbkjwi" path="res://game_complete.gd" id="1_g0446"]
+[ext_resource type="FontFile" uid="uid://363wnf7kw25t" path="res://A Different View.ttf" id="2_uvb5p"]
+[ext_resource type="Texture2D" uid="uid://dx0hn1e63sdqw" path="res://assets/menu.png" id="3_3hqcg"]
+[ext_resource type="Texture2D" uid="uid://chhlcgoldxrua" path="res://assets/menu_2.png" id="4_kjb65"]
+[ext_resource type="Texture2D" uid="uid://dlqi7s7b2c01d" path="res://assets/menu_1.png" id="5_n7wbn"]
+
+[node name="GameComplete" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g0446")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6378432, 0.6378432, 0.63784313, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 178.0
+offset_top = 104.0
+offset_right = -199.0
+offset_bottom = -135.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 179.0
+offset_right = 2303.0
+offset_bottom = 643.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_uvb5p")
+theme_override_font_sizes/font_size = 61
+text = "1. A and D to move
+2. Hold jump(W or Spacebar)  a little bit for a higher jump
+3. Control cannons or moveable surface by clicking on them
+4. Complete the level as soon as possible as the microwave heats up,
+ otherwise you'll lose hp when it gets hot
+5. You can croutch by pressing Left Ctrl, it can help in dodging
+6. Stay away from the leg and shoulders of the boss,
+ jump over his head if needed"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(971, 552)
+zoom = Vector2(1.015, 1.015)
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 405.0
+offset_top = 260.0
+offset_right = 630.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_3hqcg")
+texture_pressed = ExtResource("4_kjb65")
+texture_hover = ExtResource("5_n7wbn")

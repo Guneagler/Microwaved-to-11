@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnkn2p01bymkr"]
+
+[ext_resource type="Texture2D" uid="uid://b5fvbravh1aq7" path="res://assets/cannon_ball.png" id="1_gskqm"]
+[ext_resource type="Script" uid="uid://xtwbaj37lbjf" path="res://cannon_ball.gd" id="1_k1y7j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k1y7j"]
+radius = 13.601471
+
+[node name="cannon_ball" type="Area2D"]
+script = ExtResource("1_k1y7j")
+
+[node name="CannonBall" type="Sprite2D" parent="."]
+position = Vector2(1, -7)
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("1_gskqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -7)
+shape = SubResource("CircleShape2D_k1y7j")

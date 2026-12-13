@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3 uid="uid://daywiarbxm815"]
+
+[ext_resource type="Script" uid="uid://cwqela0jhbi0a" path="res://ice_block.gd" id="1_75cto"]
+[ext_resource type="Texture2D" uid="uid://cb0ay31j4dvq1" path="res://assets/ice_block.png" id="2_js4tf"]
+[ext_resource type="Texture2D" uid="uid://ds37mpjgums2" path="res://assets/ice_blocks.png" id="3_xka5v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt52h"]
+atlas = ExtResource("3_xka5v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imely"]
+atlas = ExtResource("3_xka5v")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1y0o"]
+atlas = ExtResource("3_xka5v")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sydji"]
+atlas = ExtResource("3_xka5v")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocmcg"]
+atlas = ExtResource("3_xka5v")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_30c32"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_js4tf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wt52h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imely")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1y0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sydji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocmcg")
+}],
+"loop": true,
+"name": &"falling",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eufgq"]
+size = Vector2(30.75, 32.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l0otp"]
+size = Vector2(31.25, 32)
+
+[node name="IceBlock" type="Area2D"]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_75cto")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_30c32")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.375, -1.8125)
+scale = Vector2(1.2, 1.2)
+shape = SubResource("RectangleShape2D_eufgq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.375, 0)
+shape = SubResource("RectangleShape2D_l0otp")
+
+[node name="Timer" type="Timer" parent="."]

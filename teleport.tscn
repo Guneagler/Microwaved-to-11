@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://3dpbq03i5j70"]
+
+[ext_resource type="Script" uid="uid://bu33f8mg48cb2" path="res://teleport.gd" id="1_njnk4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f74dl"]
+size = Vector2(56, 3130)
+
+[node name="Teleport" type="Area2D"]
+script = ExtResource("1_njnk4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(38, -1107)
+shape = SubResource("RectangleShape2D_f74dl")

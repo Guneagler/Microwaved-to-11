@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkmro2nwjnd1k"
+path="res://.godot/imported/microwave_knob (1).mp3-c27e14b6123b3e89a26ad9ef1cc08d22.mp3str"
+
+[deps]
+
+source_file="res://assets/microwave_knob (1).mp3"
+dest_files=["res://.godot/imported/microwave_knob (1).mp3-c27e14b6123b3e89a26ad9ef1cc08d22.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

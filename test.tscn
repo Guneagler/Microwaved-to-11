@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://d1n75k6dgltnh"]
+
+[ext_resource type="PackedScene" uid="uid://cpv035gmf0m4q" path="res://player.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://yhe46f3hfhgn" path="res://falling_blocks.tscn" id="2_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://daywiarbxm815" path="res://ice_block.tscn" id="3_6uqi0"]
+[ext_resource type="PackedScene" uid="uid://ya7pg4lyiawi" path="res://plane.tscn" id="4_ppyta"]
+[ext_resource type="PackedScene" uid="uid://xn7kad2ywfuc" path="res://boss.tscn" id="5_ykrsh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8uh7m"]
+size = Vector2(2213, 20)
+
+[node name="Game" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(105, 531)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(82.5, -2)
+shape = SubResource("RectangleShape2D_8uh7m")
+
+[node name="Player" parent="." instance=ExtResource("1_37kl0")]
+position = Vector2(-521, 417)
+
+[node name="Timer" parent="Player" index="3"]
+wait_time = 1.0
+
+[node name="falling_block" parent="." instance=ExtResource("2_8uh7m")]
+position = Vector2(-979, 523)
+
+[node name="IceBlock61" parent="." instance=ExtResource("3_6uqi0")]
+position = Vector2(1840, 534)
+script = null
+
+[node name="plane" parent="." instance=ExtResource("4_ppyta")]
+position = Vector2(656, 417)
+
+[node name="Boss" parent="." instance=ExtResource("5_ykrsh")]
+position = Vector2(-344, 289)
+
+[editable path="Player"]

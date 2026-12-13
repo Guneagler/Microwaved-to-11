@@ -1,0 +1,83 @@
+[gd_scene load_steps=12 format=3 uid="uid://yhe46f3hfhgn"]
+
+[ext_resource type="Script" uid="uid://ctj0iurtxv7c5" path="res://falling_blocks.gd" id="1_nk1ts"]
+[ext_resource type="Texture2D" uid="uid://byxiurpg5lj6u" path="res://assets/falling_blocks.png" id="2_ax4ni"]
+[ext_resource type="Texture2D" uid="uid://dhgwqicar1lek" path="res://assets/falling_block.png" id="3_3d3j8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_il51h"]
+atlas = ExtResource("2_ax4ni")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21ue7"]
+atlas = ExtResource("2_ax4ni")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uii8k"]
+atlas = ExtResource("2_ax4ni")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu36c"]
+atlas = ExtResource("2_ax4ni")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0odcx"]
+atlas = ExtResource("2_ax4ni")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyktj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_il51h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21ue7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uii8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu36c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0odcx")
+}],
+"loop": false,
+"name": &"breaking",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3d3j8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mah3c"]
+size = Vector2(30.75, 32.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nk1ts"]
+size = Vector2(31.25, 32)
+
+[node name="falling_block" type="Area2D"]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_nk1ts")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cyktj")
+animation = &"breaking"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.375, -1.8125)
+shape = SubResource("RectangleShape2D_mah3c")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.375, 0)
+shape = SubResource("RectangleShape2D_nk1ts")

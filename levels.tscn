@@ -1,0 +1,149 @@
+[gd_scene load_steps=17 format=3 uid="uid://bmjdowrm27ijr"]
+
+[ext_resource type="Texture2D" uid="uid://c2spq7m4f7s7i" path="res://assets/level_1_thumnail_normal.png" id="1_48rmr"]
+[ext_resource type="Script" uid="uid://cghpgttdmffwl" path="res://levels.gd" id="1_d8u8u"]
+[ext_resource type="Texture2D" uid="uid://b5bomku4q43wf" path="res://assets/level_2_thumnail_normal.png" id="2_02xe8"]
+[ext_resource type="Texture2D" uid="uid://bdkgnrkkhdlvu" path="res://assets/level_1_thumnail_press.png" id="2_kpxkt"]
+[ext_resource type="Texture2D" uid="uid://bs52xd8xul0jx" path="res://assets/level_1_thumnail_hover.png" id="3_gotub"]
+[ext_resource type="Texture2D" uid="uid://ckmiubw86mbw8" path="res://assets/level_3_thumbnail.png" id="3_xv4fl"]
+[ext_resource type="Texture2D" uid="uid://d14m10qcmpopt" path="res://assets/level_4_thumbnail.png" id="4_b0aun"]
+[ext_resource type="FontFile" uid="uid://363wnf7kw25t" path="res://A Different View.ttf" id="4_gotub"]
+[ext_resource type="Texture2D" uid="uid://bv1p7foqttxw0" path="res://assets/level_2_thumnail_press.png" id="5_d8u8u"]
+[ext_resource type="Texture2D" uid="uid://bkrjkixrg1yet" path="res://assets/level_2_thumnail_hover.png" id="6_gxjwj"]
+[ext_resource type="Texture2D" uid="uid://c0o60a8yattc0" path="res://assets/level_3_thumbnail_press.png" id="8_f8e78"]
+[ext_resource type="Texture2D" uid="uid://b555xsmuibgpy" path="res://assets/level_3_hover.png" id="9_yx8qv"]
+[ext_resource type="Texture2D" uid="uid://cbgsa6le42u51" path="res://assets/level_4_thumnbail_press.png" id="11_86sxo"]
+[ext_resource type="Texture2D" uid="uid://cwj6plgl3bcui" path="res://assets/level_4_thumnbail_hover.png" id="12_b6ymx"]
+[ext_resource type="AudioStream" uid="uid://bx0dpphupwfts" path="res://click3.ogg" id="15_f8e78"]
+[ext_resource type="AudioStream" uid="uid://bgblk2adp8oek" path="res://click4.ogg" id="16_yx8qv"]
+
+[node name="Levels" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d8u8u")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7497801, 0.74977994, 0.7497802, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 125.0
+offset_top = 73.0
+offset_right = 125.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.825, 0.825)
+color = Color(0.5370114, 0.53701127, 0.5370115, 1)
+
+[node name="1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 95.0
+offset_right = 656.0
+offset_bottom = 595.0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("1_48rmr")
+texture_pressed = ExtResource("2_kpxkt")
+texture_hover = ExtResource("3_gotub")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="1"]
+layout_mode = 0
+offset_top = 508.0
+offset_right = 496.0
+offset_bottom = 744.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_gotub")
+theme_override_font_sizes/normal_font_size = 231
+theme_override_font_sizes/bold_font_size = 146
+text = "Level 1"
+fit_content = true
+
+[node name="2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 96.0
+offset_right = 823.0
+offset_bottom = 596.0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("2_02xe8")
+texture_pressed = ExtResource("5_d8u8u")
+texture_hover = ExtResource("6_gxjwj")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="2"]
+layout_mode = 0
+offset_top = 504.0
+offset_right = 496.0
+offset_bottom = 740.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_gotub")
+theme_override_font_sizes/normal_font_size = 231
+theme_override_font_sizes/bold_font_size = 146
+text = "Level 2"
+fit_content = true
+
+[node name="3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 97.0
+offset_right = 988.0
+offset_bottom = 597.0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("3_xv4fl")
+texture_pressed = ExtResource("8_f8e78")
+texture_hover = ExtResource("9_yx8qv")
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="3"]
+layout_mode = 0
+offset_top = 500.0
+offset_right = 496.0
+offset_bottom = 736.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_gotub")
+theme_override_font_sizes/normal_font_size = 231
+theme_override_font_sizes/bold_font_size = 146
+text = "Level 3"
+fit_content = true
+
+[node name="4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 677.0
+offset_top = 97.0
+offset_right = 1177.0
+offset_bottom = 597.0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("4_b0aun")
+texture_pressed = ExtResource("11_86sxo")
+texture_hover = ExtResource("12_b6ymx")
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="4"]
+layout_mode = 0
+offset_left = -68.0
+offset_top = 496.0
+offset_right = 616.0
+offset_bottom = 732.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_gotub")
+theme_override_font_sizes/normal_font_size = 231
+theme_override_font_sizes/bold_font_size = 146
+text = "Boss Level"
+fit_content = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_f8e78")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_yx8qv")
